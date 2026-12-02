@@ -50,7 +50,6 @@ Engine:     FreeMarker
 <#assign passwordHasNoUppercase   = translate["password-has-no-uppercase"] !"">
 <#assign passwordHasNoLowercase   = translate["password-has-no-uppercase"] !"">
 
-
 <html>
 	<head>
 		<meta charset="UTF-8" />
@@ -118,7 +117,6 @@ Engine:     FreeMarker
 	<script src="/password.js"></script>
 	
 	<script>
-		
 		var language     = "${language}"
 		var languageLink = "${languageLink}"
 		
@@ -137,7 +135,6 @@ Engine:     FreeMarker
 			password.setLanguage(language)
 			await password.translate()
 		}
-		
 
 		var messages = { }
 		messages["invalid-user"]               = "${invalidUser}"
