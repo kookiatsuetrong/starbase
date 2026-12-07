@@ -7,12 +7,14 @@
 <#assign base  = "https://callable.online"   >
 <#assign photo = "/callable.png"             >
 
+<#assign title = "Web Site"                  >
+
 <html>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		
-		<meta property="og:title" content="Callable" />
+		<meta property="og:title" content="${title}" />
 		<meta property="og:type"  content="website"  />
 		<meta property="og:url"   content="${base}"  />
 		<meta property="og:image"            content="${base}${photo}"  />
@@ -22,64 +24,154 @@
 		<meta property="og:image:height"     content="1125" />
 		<meta property="og:description"      content="Video Call" />
 		
-		<title>My Web Site</title>
+		<title>${title}</title>
 		<link rel="stylesheet" href="/normalize.css" />
 		<link rel="stylesheet" href="/main.css" />
 	</head>
 	<body>
-		<header></header>
+		<header>
+			<section class="container navigation">
+				<section>
+					<h3><a href="/">${title}</a></h3>
+				</section>
+				<section class="menu">
+					<a href="/ask-email">Register</a>
+					<a href="/ask-email">Log In</a>
+				</section>
+			</section>
+			
+			<section class="banner">
+				
+			</section>
+			
+			<style>
+				.navigation {
+					padding-top: .5rem;
+					display: grid;
+					grid-template-columns: 1fr 1fr;
+					margin-bottom: .5rem;
+				}
+				.navigation .menu {
+					padding-top: .35rem;
+					text-align: right;
+				}
+				.navigation .menu a {
+					margin-left: 2rem;
+				}
+				.banner {
+					background: rgba(0, 0, 0, .2);
+					height: 32rem;
+				}
+			</style>
+			
+		</header>
 		
 		<main>
 			<section class="container">
-				<section class="web-form">
-					<h1>Starbase</h1>
+				<h3 class="center">The Quick Brown Fox</h3>
+				<section class="trio">
 					<p>
-						Starbase is an extensible web application.
-						It supports multiple languages such as English,
-						French, Chinese, and more.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
 					</p>
-					<section class="duo">
-						<img src="/screens/sample-english.png" />
-						<img src="/screens/sample-thai.png" />
-					</section>
-
+					
 					<p>
-						The backend code written in Java, using Rockstar
-						framework. The reference web server is Bobcat,
-						which has been included in this project.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
 					</p>
-
+					
+					<p>
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+					</p>
+					
 				</section>
 			</section>
 			
 			<style>
-				.web-form {
-					max-width: 100%;
-					padding: 6rem 8rem;
-					background: white;
+				.center {
+					text-align: center;
+					margin-top: 1rem;
 				}
-				.web-form p {
-					color: #333;
-				}
-				.duo {
-					margin: 2rem auto;
+				.trio {
 					display: grid;
-					grid-template-columns: 1fr 1fr;
-					column-gap: 1rem;
+					column-gap: 2rem;
 				}
-				img {
-					max-width: 100%;
-					border-radius: .5rem;
-					border: .1rem solid #bbb;
-				}
-				pre {
-					font-size: 1rem;
-					line-height: 1.5rem;
-				}
-				.thai {
-					font-family: sarabun;
+				@media (min-width: 720px) {
+					.trio {
+						grid-template-columns: 1fr 1fr 1fr;
+					}	
 				}
 			</style>
+			
+			<br/><br/>
+			
+			<section class="container duo">
+				<section class="dummy-photo">
+					
+				</section>
+				<section>
+					<br/>
+					<h3>Sample Message</h3>
+					<p>
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+					</p>
+				</section>
+			</section>
+			
+			<br/><br/>
+			<section class="container duo">
+				<section>
+					<br/>
+					<h3>Sample Message</h3>
+					<p>
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+						The quick brown fox jumps over a lazy dog.
+					</p>
+				</section>
+				<section class="dummy-photo">
+					
+				</section>
+			</section>
+			
+			<style>
+				.duo {
+					display: grid;
+					column-gap: 2rem;
+				}
+				@media (min-width: 640px) {
+					.duo {
+						grid-template-columns: 1fr 1fr;
+					}
+				}
+				.dummy-photo {
+					min-height: 20rem;
+					background: rgba(0, 0, 0, .25);
+					border-radius: 1rem;
+					border: .25rem solid white;
+					box-shadow: 0 0 .2rem #ddd;
+					transition: transform .25s linear;
+				}
+				.dummy-photo:hover {
+					transform: rotateZ(-2.5deg);
+				}
+				
+				p {
+					line-height: 2.2rem;
+				}
+			</style>
+			
 		</main>
 		
 		<#include "footer.html">
