@@ -878,6 +878,36 @@ class UserService {
 		return Tool.createError("unable-to-update-status");
 	}
 	
+	// each user can be either: user, staff, or administrator
+	// GET /service-promote-user?role=staff&identifier=12345
+	static Object
+	promoteUser(Context context) {
+		User user = (User)context.getSession("user");
+		if (user == null) return Tool.createError("invalid-user");
+		
+		if (user.isAdministrator() == false) {
+			return Tool.createError("permission-denied");
+		}
+		
+		String identifier = context.getParameter("identifier");
+		String role       = context.getParameter("role");
+		
+		boolean passed = false;
+		if ("administrator".equals(role)) passed = true;
+		if ("staff"        .equals(role)) passed = true;
+		if ("user"         .equals(role)) passed = true;
+		
+		if (passed == false) {
+			return Tool.createError("invalid-role");
+		}
+		
+		boolean result = Storage.promoteUser(identifier, role);
+		if (result == true) {
+			return Tool.createSuccess("update-role-successfully");
+		}
+		return Tool.createError("unable-to-update-role");
+	}
+	
 	/**
 	 * Checks whether the give instance is valid
 	 */
@@ -885,5 +915,5 @@ class UserService {
 	valid(Object o) {
 		return o != null;
 	}
-
+	
 }

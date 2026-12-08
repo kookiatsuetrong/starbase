@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <#--
 
-File:       user-photo.html
+File:       user-management.html
 
-Path:       /photo
-			/en-us/photo
+Path:       /user-management
+			/en-us/user-management
 
 Controller: UserHandler.manageUser()
 
@@ -38,27 +38,48 @@ Engine:     FreeMarker
 				<#list users as u>
 				<section class="item">
 					${u.email}
+					<#assign uid = u.identifier>
 					
-					<#assign userType = "User">
-					<#if u.administrator == true>
-					<#assign userType = "Administrator">
+					<#if u.banned == false && user.administrator == true>
+					<a class='administrator-menu'
+					href="javascript:banUser('${u.identifier}')"
+						>Ban User</a>
 					</#if>
 					
-					<#if u.banned == false>
-						<a href="javascript:banUser('${u.identifier}')"
-							>Ban User</a>
+					<#if u.banned == true  && user.administrator == true>
+					<a class='administrator-menu'
+					href="javascript:activateUser('${uid}')"
+						>Activate User</a>
 					</#if>
 					
-					<#if u.banned == true>
-						<a href="javascript:activateUser('${u.identifier}')"
-							>Activate User</a>
+					<#if u.banned == false && user.administrator == true>
+					
+					<a href="javascript:promote('${uid}', 'administrator')"
+						>Set as Administrator</a>
+
+					<a href="javascript:promote('${uid}', 'staff')"
+						>Set as Staff</a>
+
+					<a href="javascript:promote('${uid}', 'user')"
+						>Set as User</a>
+						
 					</#if>
 					
 					<br/>
 					${u.firstName}
 					${u.lastName}
 					
-					(${userType})
+					<#assign userRole = "User">
+					
+					<#if u.staff == true>
+					<#assign userRole = "Staff">
+					</#if>
+					
+					<#if u.administrator == true>
+					<#assign userRole = "Administrator">
+					</#if>
+					
+					<b>(${userRole})</b>
 					
 				</section>
 				</#list>
@@ -72,11 +93,13 @@ Engine:     FreeMarker
 					margin-top: 1rem;
 				}
 				.item a {
-					font-weight: bold;
 					float: right;
+					margin-left: 1rem;
+					color: #888;
+					transition: color .2s linear;
 				}
 				.item a:hover {
-					color: #666;
+					color: #333;
 				}
 			</style>
 			
@@ -87,8 +110,9 @@ Engine:     FreeMarker
 					var detail   = await response.json()
 					console.log(detail)
 					
-					// TODO: refresh this item
-					
+					var current = window.location.href
+					window.location.href = current
+					// TODO: refresh only this item
 				}
 				
 				async function activateUser(user) {
@@ -97,8 +121,22 @@ Engine:     FreeMarker
 					var detail   = await response.json()
 					console.log(detail)
 					
-					// TODO: refresh this item
+					var current = window.location.href
+					window.location.href = current
+					// TODO: refresh only this item
+				}
+				
+				async function promote(user, role) {
+					var location = "/service-promote-user" +
+										"?identifier=" + user +
+										"&role=" + role
+					var response = await fetch(location)
+					var detail   = await response.json()
+					console.log(detail)
 					
+					var current = window.location.href
+					window.location.href = current
+					// TODO: refresh only this item
 				}
 			</script>
 			

@@ -394,3 +394,13 @@ insert into translations(language,code,text) value('en-us', 'account-created', '
 insert into translations(language,code,text) value('th-th', 'account-created', 'ยินดีต้อนรับ');
 
 
+insert into translations(language,code,text) value('en-us', 'update-status-successfully', 'Update user status successfully');
+insert into translations(language,code,text) value('th-th', 'update-status-successfully', 'แก้ไขข้อมูลผู้ใช้เรียบร้อยแล้ว');
+insert into translations(language,code,text) value('en-us', 'unable-to-update-status', 'Unable to update user status');
+insert into translations(language,code,text) value('th-th', 'unable-to-update-status', 'ไม่สามารถแก้ไขข้อมูลผู้ใช้ได้');
+insert into translations(language,code,text) value('en-us', 'invalid-role', 'Invalid role');
+insert into translations(language,code,text) value('th-th', 'invalid-role', 'ไม่พบบทบาทที่ต้องการ');
+insert into translations(language,code,text) value('en-us', 'update-role-successfully', 'Update user role successfully');
+insert into translations(language,code,text) value('th-th', 'update-role-successfully', 'แก้ไขบทบาทผู้ใช้เรียบร้อยแล้ว');
+insert into translations(language,code,text) value('en-us', 'unable-to-update-role', 'Unable to update user role');
+insert into translations(language,code,text) value('th-th', 'unable-to-update-role', 'ไม่สามารถแก้ไขบทบาทที่กำหนดให้ได้');

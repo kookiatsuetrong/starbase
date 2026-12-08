@@ -620,11 +620,39 @@ class Storage {
 		
 		try {
 			var sql =   " update users          " +
-						" set banned = 'T'      " +
+						" set banned = 'F'      " +
 						" where identifier = ?  ";
 			var cn = DriverManager.getConnection(source);
 			var ps = cn.prepareStatement(sql);
 			ps.setString(1, identifier);
+			ps.execute();
+			ps.close(); cn.close();
+			return true;
+		} catch (Exception e) { }
+
+		return false;
+	}
+
+	static boolean
+	promoteUser(String identifier, String role) {
+		if (identifier == null) return false;
+		if (role       == null) return false;
+		
+		char administrator = 'F';
+		char staff         = 'F';
+		
+		if ("administrator".equals(role)) administrator = 'T';
+		if ("staff".equals(role))         staff         = 'T';
+		
+		try {
+			var sql =   " update users                     " +
+						" set administrator = ?, staff = ? " +
+						" where identifier = ?             ";
+			var cn = DriverManager.getConnection(source);
+			var ps = cn.prepareStatement(sql);
+			ps.setString(1, "" + administrator);
+			ps.setString(2, "" + staff);
+			ps.setString(3, identifier);
 			ps.execute();
 			ps.close(); cn.close();
 			return true;

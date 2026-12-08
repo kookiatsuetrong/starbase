@@ -111,6 +111,7 @@ class Start {
 		// Administrator Service
 		handle( "GET /service-ban-user",      UserService::banUser);
 		handle( "GET /service-activate-user", UserService::activateUser);
+		handle( "GET /service-promote-user",  UserService::promoteUser);
 		
 		handle( "GET /service-translate", WebService::translate);
 		handle( "GET /empty", Start::showEmpty);
