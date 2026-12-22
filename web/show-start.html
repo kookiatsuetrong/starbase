@@ -32,11 +32,15 @@
 		<header>
 			<section class="container navigation">
 				<section>
-					<h3><a href="/">${title}</a></h3>
+					<h3><a href="${languageLink}/">${title}</a></h3>
 				</section>
 				<section class="menu">
-					<a href="/ask-email">Create Account</a>
-					<a href="/ask-email">Log In</a>
+					<#if user??>
+					<a href="${languageLink}/profile">Profile</a>
+					<#else>
+					<a href="${languageLink}/ask-email">Create Account</a>
+					<a href="${languageLink}/ask-email">Log In</a>
+					</#if>
 				</section>
 			</section>
 			

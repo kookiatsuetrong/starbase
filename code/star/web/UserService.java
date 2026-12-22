@@ -2,6 +2,9 @@
  * Web Service for User Management
  * 
  */
+
+package star.web;
+
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.ArrayList;
@@ -595,7 +598,7 @@ class UserService {
 		if (lastName.length() >  40) 
 			return Tool.createError("last-name-too-long");
 		
-		ArrayList<Language> languages = Storage.listLanguages();
+		ArrayList<Language> languages = Translation.listLanguages();
 		Language language = null;
 		for (Language lang : languages) {
 			if (languageName.equals(lang.name)) {

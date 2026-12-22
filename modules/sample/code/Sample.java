@@ -1,13 +1,14 @@
 import web.framework.Context;
 import web.framework.Freemarker;
 import web.framework.Redirect;
-import static web.framework.Rockstar.*;
-
+import static web.framework.Rockstar.handle;
+import star.web.Module;
+import star.web.Start;
 		
 class SampleModule extends Module {
 	
 	@Override
-	void start() {
+	public void start() {
 		System.out.println("This is a sample module");
 		
 		handle("GET /test-module", SampleModule::test);

@@ -2,6 +2,8 @@
  * Password validation
  */
 
+package star.web;
+
 import java.util.ArrayList;
 
 class PasswordDetail {

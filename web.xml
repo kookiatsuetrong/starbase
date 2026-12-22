@@ -13,7 +13,7 @@
 		<async-supported>true</async-supported>
 		<init-param>
 			<param-name>class</param-name>
-			<param-value>Start</param-value>
+			<param-value>star.web.Start</param-value>
 		</init-param>
 		<init-param>
 			<param-name>method</param-name>

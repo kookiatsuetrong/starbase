@@ -2,6 +2,9 @@
  * User entity
  * 
  */
+
+package star.web;
+
 public class User {
 	long number;
 	String email;

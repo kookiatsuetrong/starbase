@@ -3,25 +3,34 @@
  * 
  */
 
+package star.web;
+
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.time.ZoneOffset;
-import java.time.LocalDateTime;
+
+// import java.time.ZoneOffset;
+// import java.time.LocalDateTime;
+// import jakarta.servlet.http.HttpServlet;
+// import jakarta.servlet.http.HttpServlet;
+// import jakarta.servlet.http.HttpServletRequest;
 
 import web.framework.Context;
 import web.framework.Freemarker;
-import static web.framework.Rockstar.*;
+import static web.framework.Rockstar.valid;
+import static web.framework.Rockstar.handle;
+import static web.framework.Rockstar.addFilter;
+import static web.framework.Rockstar.addFallback;
 
-class Start {
+public class Start {
 	
 	void
 	main() {
 		
 		Settings.refresh();
+		Translation.refresh();
 		WebService.refresh();
-		Translation.refresh();		
 		
 		/*
 		LocalDateTime t = LocalDateTime.now(ZoneOffset.UTC);
@@ -67,10 +76,6 @@ class Start {
 		
 		handle( "GET /service-list-languages", 
 										WebService::listLanguages);
-		
-		// Language Management
-		handle( "GET /manage-language",           LanguageHandler::show);
-		handle("POST /service-add-language",      LanguageService::add);
 		
 		handle( "GET /service-create-photo-code", UserService::createPhotoCode);
 		handle("POST /service-reset-password",    UserService::sendResetCode);
@@ -128,8 +133,8 @@ class Start {
 	}
 	
 	static Object
-	languageFilter(Context context) {	
-		HashSet<String> languages = Storage.listLanguageAlias();
+	languageFilter(Context context) {
+		HashSet<String> languages = Translation.listLanguageAlias();
 	
 		String verb = context.request.getMethod();
 		String uri  = context.request.getRequestURI();
@@ -180,7 +185,7 @@ class Start {
 		return null; // Not important
 	}
 	
-	static HashMap<String, Object>
+	public static HashMap<String, Object>
 	createModel(Context context) {
 		String language = (String)context.request.getAttribute("language");
 		var translate = Translation.getTranslation(language);
@@ -260,7 +265,7 @@ class Start {
 		System.out.println("Alias " + alias);
 		if (alias == null) return null;
 		
-		HashSet<String> languages = Storage.listLanguageAlias();
+		HashSet<String> languages = Translation.listLanguageAlias();
 		
 		String [] tokens = alias.split("/");
 		

@@ -3,6 +3,8 @@
  * 
  */
 
+package star.web;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import web.framework.Context;
@@ -112,7 +114,7 @@ class UserHandler {
 		String language = (String)context.request.getAttribute("language");
 		if (user == null) return new Redirect("/" + language + "/ask-email");
 		
-		ArrayList<Language> languages = Storage.listLanguages();
+		ArrayList<Language> languages = Translation.listLanguages();
 		
 		var model = Start.createModel(context);
 		model.put("languages", languages);

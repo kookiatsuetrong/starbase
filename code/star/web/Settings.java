@@ -3,6 +3,8 @@
  * 
  */
 
+package star.web;
+
 /*
 Sample configuration file is as follow:
 
@@ -21,7 +23,6 @@ Translation.refresh();
 
 import java.io.FileReader;
 import java.util.HashMap;
-import java.sql.DriverManager;
 import java.util.ArrayList;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -48,7 +49,7 @@ class Settings {
 		
 		try {
 			var sql = " select * from settings ";
-			var cn = DriverManager.getConnection(Storage.source);
+			var cn = Storage.getConnection();
 			var ps = cn.prepareStatement(sql);
 			var rs = ps.executeQuery();
 			while (rs.next()) {
@@ -82,27 +83,6 @@ class Settings {
 		System.out.println("Email.sender                " + Email.sender);
 		System.out.println("Translation.defaultLanguage " + 
 									Translation.defaultLanguage);
-		
-		Storage.languages.clear();
-		try {
-			var sql = " select * from languages ";
-			var cn = DriverManager.getConnection(Storage.source);
-			var ps = cn.prepareStatement(sql);
-			var rs = ps.executeQuery();
-			while (rs.next()) {
-				Language language = new Language();
-				language.number   = rs.getLong("number");
-				language.name     = rs.getString("name");
-				language.alias    = rs.getString("alias");
-				Storage.languages.add(language);
-			}
-			rs.close(); ps.close(); cn.close();
-		} catch (Exception e) { }
-		
-		Storage.languageAlias.clear();
-		for (Language lang : Storage.languages) {
-			Storage.languageAlias.add(lang.alias);
-		}
 		
 		modules.clear();
 		

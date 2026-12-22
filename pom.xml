@@ -5,10 +5,9 @@
 	<artifactId>starbase</artifactId>
 	<version>live</version>
 	<build>
-		<!--
 		<sourceDirectory>code</sourceDirectory>
 		<testSourceDirectory>test</testSourceDirectory>
-		-->
+		<!--
 		<sources>
 			<source>
 				<scope>main</scope>
@@ -23,7 +22,7 @@
 				<directory>modules/sample/code</directory>
 			</source>
 		</sources>
-		
+		-->
 	</build>
 	<properties>
 		<maven.compiler.release>27</maven.compiler.release>

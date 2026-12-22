@@ -3,8 +3,11 @@
  * 
  */
 
+package star.web;
+
 import java.io.File;
 import java.net.Socket;
+import java.sql.Connection;
 import java.sql.DriverManager;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,58 +21,18 @@ class Storage {
 	static String supportEmail = "";
 	
 	static String 
-	getFullWebSite() {
-		return fullWebSite;
-	}
+	getFullWebSite() { return fullWebSite; }
 	
 	static String 
-	getSupportEmail() {
-		return supportEmail;
-	}
-	
-	static ArrayList<Language> languages = new ArrayList<>();
-	
-	public static ArrayList<Language>
-	listLanguages() {
-		return languages;
-	}
-	
-	static HashSet<String> languageAlias = new HashSet<>();
-	
-	public static HashSet<String>
-	listLanguageAlias() {
-		return languageAlias;
-	}
-		
-	public static HashMap<String, HashMap<String, String>>
-	refreshTranslation() {
-		HashMap<String, HashMap<String, String>> map = new HashMap<>();
-		
+	getSupportEmail() { return supportEmail; }
+
+	public static Connection
+	getConnection() {
 		try {
-			var sql = " select * from translations ";
-			var cn = DriverManager.getConnection(source);
-			var ps = cn.prepareStatement(sql);
-			var rs = ps.executeQuery();
-			while (rs.next()) {
-				String language = rs.getString("language");
-				String code     = rs.getString("code");
-				String text     = rs.getString("text");
-				
-				// System.out.println(language + " " + code + " " + text);
-				
-				HashMap<String,String> m = map.get(language);
-				if (m == null) {
-					m = new HashMap<>();
-					map.put(language, m);
-				}
-				
-				m.put(code, text);
-				
-			}
-			rs.close(); ps.close(); cn.close();
+			var cn = DriverManager.getConnection(Storage.source);
+			return cn;
 		} catch (Exception e) { }
-		
-		return map;
+		return null;
 	}
 	
 	static ArrayList<User>

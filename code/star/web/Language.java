@@ -3,6 +3,8 @@
  * 
  */
 
+package star.web;
+
 public class Language {
 	long number;
 	String name;

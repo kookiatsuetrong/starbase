@@ -15,7 +15,7 @@ bash make.sh or make.bat
 
 Then open web browser to http://localhost:7501
 
-![](web/screens/sample-english.png)
+![](web/screens/home.png)
 
 This project supports multiple languages.
 

@@ -2,6 +2,9 @@
  * The common subprograms
  * 
  */
+
+package star.web;
+
 import java.io.FileReader;
 import java.util.TreeMap;
 

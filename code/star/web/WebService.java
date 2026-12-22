@@ -2,43 +2,43 @@
  * Public Web Service
  * 
  */
+
+package star.web;
+
 import java.util.TreeMap;
 import java.util.ArrayList;
 import java.util.HashMap;
 import web.framework.Context;
 
 class WebService {
-
-	static ArrayList<Language> languages = new ArrayList<>();
-	static ArrayList<TreeMap<String,Object>> listLanguages = new ArrayList<>();
 	
-	static void
+	static void 
 	refresh() {
-		languages.clear();
-		listLanguages.clear();
-		
-		ArrayList<Language> items = Storage.listLanguages();
+		languageBuffer.clear();
+		ArrayList<Language> items = Translation.listLanguages();
 		for (Language lang : items) {
-			languages.add(lang);
-		}
-		
-		for (Language lang : languages) {
 			TreeMap<String, Object> item = new TreeMap<>();
 			item.put("number", lang.number);
 			item.put("name",   lang.name);
 			item.put("alias",  lang.alias);
-			listLanguages.add(item);
+			languageBuffer.add(item);
 		}
 	}
 	
+	static ArrayList<TreeMap<String,Object>>
+		languageBuffer = new ArrayList<>();
+	
+	// GET /service-list-languages
 	static Object
 	listLanguages(Context context) {
 		TreeMap<String, Object> result = new TreeMap<>();
-		result.put("result", "OK");
-		result.put("data", listLanguages);
+		result.put("result", "OK");		
+		result.put("data", languageBuffer);
+		
 		return result;
 	}
 	
+	// GET /service-get-user-status
 	static Object
 	getUserStatus(Context context) {
 		String signature = context.getParameter("signature");
@@ -52,6 +52,7 @@ class WebService {
 		return result;
 	}
 	
+	// GET /service-translate
 	static Object
 	translate(Context context) {
 		String code = context.getParameter("code");

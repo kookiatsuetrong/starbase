@@ -393,7 +393,6 @@ insert into translations(language,code,text) value('th-th', 'reset-success', '�
 insert into translations(language,code,text) value('en-us', 'account-created', 'Welcome');
 insert into translations(language,code,text) value('th-th', 'account-created', 'ยินดีต้อนรับ');
 
-
 insert into translations(language,code,text) value('en-us', 'update-status-successfully', 'Update user status successfully');
 insert into translations(language,code,text) value('th-th', 'update-status-successfully', 'แก้ไขข้อมูลผู้ใช้เรียบร้อยแล้ว');
 insert into translations(language,code,text) value('en-us', 'unable-to-update-status', 'Unable to update user status');
@@ -404,3 +403,134 @@ insert into translations(language,code,text) value('en-us', 'update-role-success
 insert into translations(language,code,text) value('th-th', 'update-role-successfully', 'แก้ไขบทบาทผู้ใช้เรียบร้อยแล้ว');
 insert into translations(language,code,text) value('en-us', 'unable-to-update-role', 'Unable to update user role');
 insert into translations(language,code,text) value('th-th', 'unable-to-update-role', 'ไม่สามารถแก้ไขบทบาทที่กำหนดให้ได้');
+
+insert into translations(language,code,text) value('en-us', 'shop-name-is-too-short',       'The shop name is too short');
+insert into translations(language,code,text) value('th-th', 'shop-name-is-too-short',       'ชื่อร้านค้าสั้นเกินไป');
+insert into translations(language,code,text) value('en-us', 'shop-alias-is-not-correct',    'The shop alias is not correct');
+insert into translations(language,code,text) value('th-th', 'shop-alias-is-not-correct',    'ชื่อย่อของร้านค้าไม่ถูกต้อง');
+insert into translations(language,code,text) value('en-us', 'duplicated-shop-alias',        'The shop alias is duplicated');
+insert into translations(language,code,text) value('th-th', 'duplicated-shop-alias',        'ชื่อย่อของร้านค้าซ้ำกับร้านอื่น');
+insert into translations(language,code,text) value('en-us', 'unable-to-add-shop-detail',    'Unable to add shop detail');
+insert into translations(language,code,text) value('th-th', 'unable-to-add-shop-detail',    'ไม่สามารถบันทึกข้อมูลร้านค้าได้');
+insert into translations(language,code,text) value('en-us', 'shop-detail-has-been-added',   'The shop detail has been added');
+insert into translations(language,code,text) value('th-th', 'shop-detail-has-been-added',   'ข้อมูลร้านค้าถูกบันทึกเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'shop-detail-has-been-updated', 'The shop detail has been updated');
+insert into translations(language,code,text) value('th-th', 'shop-detail-has-been-updated', 'ข้อมูลร้านค้าถูกบันทึกเรียบร้อย');
+
+insert into translations(language,code,text) value('en-us', 'upload-photo-successfully', 'Upload photo(s) successfully');
+insert into translations(language,code,text) value('th-th', 'upload-photo-successfully', 'ส่งรูปภาพเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'unable-to-upload-photo', 'Unable to upload photo(s)');
+insert into translations(language,code,text) value('th-th', 'unable-to-upload-photo', 'ไม่สามารถส่งรูปภาพได้');
+insert into translations(language,code,text) value('en-us', 'upload-product-photo-successfully', 'Upload product photo(s) successfully');
+insert into translations(language,code,text) value('th-th', 'upload-product-photo-successfully', 'ส่งรูปภาพสินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'unable-to-upload-product-photo', 'Unable to upload product photo(s)');
+insert into translations(language,code,text) value('th-th', 'unable-to-upload-product-photo', 'ส่งรูปภาพสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'upload-product-video-successfully', 'Upload product video(s) successfully');
+insert into translations(language,code,text) value('th-th', 'upload-product-video-successfully', 'ส่ง Video สินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'unable-to-upload-product-video', 'Unable to upload product video(s)');
+insert into translations(language,code,text) value('th-th', 'unable-to-upload-product-video', 'ไม่สามารถส่ง Video สินค้าได้');
+insert into translations(language,code,text) value('en-us', 'invalid-product-alias', 'Invalid product alias');
+insert into translations(language,code,text) value('th-th', 'invalid-product-alias', 'ไม่พบชื่อย่อสินค้า');
+insert into translations(language,code,text) value('en-us', 'product-alias-is-not-correct', 'Product alias is not correct');
+insert into translations(language,code,text) value('th-th', 'product-alias-is-not-correct', 'ชื่อย่อสินค้าไม่ถูกต้อง');
+insert into translations(language,code,text) value('en-us', 'duplicated-product-alias', 'Duplicated product alias');
+insert into translations(language,code,text) value('th-th', 'duplicated-product-alias', 'ชื่อย่อสินค้าซ้ำกับที่มีอยู่');
+insert into translations(language,code,text) value('en-us', 'unable-to-add-new-product', 'Unable to add new product');
+insert into translations(language,code,text) value('th-th', 'unable-to-add-new-product', 'เพิ่มสินค้าใหม่ไม่ได้');
+insert into translations(language,code,text) value('en-us', 'add-new-product-successfully', 'Add new product successfully');
+insert into translations(language,code,text) value('th-th', 'add-new-product-successfully', 'เพิ่มสินค้าใหม่เรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'current-product-not-found', 'Current product was not found');
+insert into translations(language,code,text) value('th-th', 'current-product-not-found', 'ไม่พบสินค้าที่ต้องการ');
+insert into translations(language,code,text) value('en-us', 'unable-to-update-product', 'Unable to update product detail');
+insert into translations(language,code,text) value('th-th', 'unable-to-update-product', 'บันทึกข้อมูลสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'update-product-successfully', 'Update product detail successfully');
+insert into translations(language,code,text) value('th-th', 'update-product-successfully', 'บันทึกข้อมูลสินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'invalid-category-alias', 'Invalid category alias');
+insert into translations(language,code,text) value('th-th', 'invalid-category-alias', 'ชื่อย่อประเภทสินค้าไม่ถูกต้อง');
+insert into translations(language,code,text) value('en-us', 'duplicated-category-alias', 'Duplicated category alias');
+insert into translations(language,code,text) value('th-th', 'duplicated-category-alias', 'ชื่อย่อประเภทสินค้าซ้ำกับที่มีอยู่');
+insert into translations(language,code,text) value('en-us', 'unable-to-add-category', 'Unable to add category');
+insert into translations(language,code,text) value('th-th', 'unable-to-add-category', 'เพิ่มประเภทสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'category-has-been-added', 'Category has been added');
+insert into translations(language,code,text) value('th-th', 'category-has-been-added', 'เพิ่มประเภทสินค้าใหม่เรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'parent-category-not-found', 'Parent category was not found');
+insert into translations(language,code,text) value('th-th', 'parent-category-not-found', 'ไม่พบประเภทสินค้าหลัก');
+insert into translations(language,code,text) value('en-us', 'circular-category-detected', 'Circular category has been detected');
+insert into translations(language,code,text) value('th-th', 'circular-category-detected', 'ตรวจสอบพบวงรอบในประเภทสินค้า');
+insert into translations(language,code,text) value('en-us', 'unable-to-update-category', 'Unable to update category detail');
+insert into translations(language,code,text) value('th-th', 'unable-to-update-category', 'บันทึกข้อมูลประเภทสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'category-has-been-updated', 'Category detail has been updated');
+insert into translations(language,code,text) value('th-th', 'category-has-been-updated', 'บันทึกข้อมูลประเภทสินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'category-not-found', 'Category was not found');
+insert into translations(language,code,text) value('th-th', 'category-not-found', 'ไม่พบประเภทสินค้า');
+insert into translations(language,code,text) value('en-us', 'unable-to-delete-category', 'Unable to delete category');
+insert into translations(language,code,text) value('th-th', 'unable-to-delete-category', 'ลบประเภทสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'category-has-been-deleted', 'Category has been deleted');
+insert into translations(language,code,text) value('th-th', 'category-has-been-deleted', 'ลบประเภทสินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'invalid-active-shop', 'Invalid active shop');
+insert into translations(language,code,text) value('th-th', 'invalid-active-shop', 'ไม่พบร้านค้าที่กำหนด');
+insert into translations(language,code,text) value('en-us', 'invalid-language', 'Invalid language');
+insert into translations(language,code,text) value('th-th', 'invalid-language', 'ไม่พบภาษาที่กำหนด');
+insert into translations(language,code,text) value('en-us', 'invalid-language-detail', 'Invalid language detail');
+insert into translations(language,code,text) value('th-th', 'invalid-language-detail', 'ไม่พบภาษาที่ต้องการ');
+insert into translations(language,code,text) value('en-us', 'unable-to-update-category-language', 'Unable to update category language');
+insert into translations(language,code,text) value('th-th', 'unable-to-update-category-language', 'บันทึกข้อมูลประเภทสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'category-language-has-been-updated', 'Category language has been updated');
+insert into translations(language,code,text) value('th-th', 'category-language-has-been-updated', 'บันทึกข้อมูลประเภทสินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'invalid-root-category',    'Invalid root category');
+insert into translations(language,code,text) value('th-th', 'invalid-root-category',    'ไม่พบข้อมูลสินค้าหลัก');
+insert into translations(language,code,text) value('en-us', 'unable-to-delete-product', 'Unable to delete product');
+insert into translations(language,code,text) value('th-th', 'unable-to-delete-product', 'ลบข้อมูลสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'delete-product-successfully',   'Delete product successfully');
+insert into translations(language,code,text) value('th-th', 'delete-product-successfully',   'ลบข้อมูลสินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'unable-to-activate-product',    'Unable to activate product');
+insert into translations(language,code,text) value('th-th', 'unable-to-activate-product',    'วางขายสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'activate-product-successfully', 'Activate product successfully');
+insert into translations(language,code,text) value('th-th', 'activate-product-successfully', 'วางขายสินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'hide-product-successfully', 'Hide product successfully');
+insert into translations(language,code,text) value('th-th', 'hide-product-successfully', 'ปิดบังสินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'unable-to-hide-product',    'Unable to hide product');
+insert into translations(language,code,text) value('th-th', 'unable-to-hide-product',    'ปิดบังสินค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'photo-not-found',           'Photo was not found');
+insert into translations(language,code,text) value('th-th', 'photo-not-found',           'ไม่พบรูปภาพ');
+insert into translations(language,code,text) value('en-us', 'unable-to-delete-photo',    'Unable to delete photo');
+insert into translations(language,code,text) value('th-th', 'unable-to-delete-photo',    'ลบรูปภาพไม่ได้');
+insert into translations(language,code,text) value('en-us', 'delete-product-photo-successfully', 'Delete product photo successfully');
+insert into translations(language,code,text) value('th-th', 'delete-product-photo-successfully', 'ลบรูปภาพเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'video-not-found', 'Video was not found');
+insert into translations(language,code,text) value('th-th', 'video-not-found', 'ไม่พบ Video');
+insert into translations(language,code,text) value('en-us', 'unable-to-delete-video',            'Unable to delete video');
+insert into translations(language,code,text) value('th-th', 'unable-to-delete-video',            'ลบ Video ไม่ได้');
+insert into translations(language,code,text) value('en-us', 'delete-product-video-successfully', 'Delete product video successfully');
+insert into translations(language,code,text) value('th-th', 'delete-product-video-successfully', 'ลบ Video สินค้าเรียบร้อย');
+insert into translations(language,code,text) value('en-us', 'unable-to-set-main-photo',    'Unable to set main photo for product');
+insert into translations(language,code,text) value('th-th', 'unable-to-set-main-photo',    'กำหนดรูปภาพหลักไม่ได้');
+insert into translations(language,code,text) value('en-us', 'set-main-photo-successfully', 'Set main photo for product successfully');
+insert into translations(language,code,text) value('th-th', 'set-main-photo-successfully', 'กำหนดรูปภาพหลักเรียบร้อย');
+
+insert into translations(language,code,text) value('en-us', 'unable-to-update-shop-detail', 'Unable to update shop detail');
+insert into translations(language,code,text) value('th-th', 'unable-to-update-shop-detail', 'บันทึกข้อมูลร้านค้าไม่ได้');
+insert into translations(language,code,text) value('en-us', 'shop-detail-has-been-updated', 'Shop detail has been updated');
+insert into translations(language,code,text) value('th-th', 'shop-detail-has-been-updated', 'บันทึกข้อมูลร้านค้าเรียบร้อย');
+
+insert into translations(language,code,text) value('en-us', 'product-from-shop', 'Products from');
+insert into translations(language,code,text) value('th-th', 'product-from-shop', 'สินค้าจากร้าน');
+insert into translations(language,code,text) value('en-us', 'pay', 'Pay');
+insert into translations(language,code,text) value('th-th', 'pay', 'จ่ายเงิน');
+insert into translations(language,code,text) value('en-us', 'shipping-per-unit', 'Unit Shipping');
+insert into translations(language,code,text) value('th-th', 'shipping-per-unit', 'ค่าส่งต่อชิ้น');
+
+insert into translations(language,code,text) value('en-us', 'wait-for-payment', 'Payment Confirmation Needed');
+insert into translations(language,code,text) value('th-th', 'wait-for-payment', 'Payment Confirmation Needed');
+
+insert into translations(language,code,text) value('en-us', 'invalid-order', 'Invalid order');
+insert into translations(language,code,text) value('th-th', 'invalid-order', '');
+
+insert into translations(language,code,text) value('en-us', 'payment-confirmed', 'Payment Confirmed');
+insert into translations(language,code,text) value('th-th', 'payment-confirmed', '');
+
+insert into translations(language,code,text) value('en-us', 'unable-to-confirm-payment', 'Unable to confirm the payment');
+insert into translations(language,code,text) value('th-th', 'unable-to-confirm-payment', '');
+
+
+-- The End.

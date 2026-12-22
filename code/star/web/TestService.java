@@ -2,6 +2,9 @@
  * Testing for web service
  * 
  */
+
+package star.web;
+
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
