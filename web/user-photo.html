@@ -65,7 +65,7 @@ Engine:     FreeMarker
 			<script src="/uploader.js"></script>
 			<script>
 				var targetElement = document.querySelector(".file-upload")
-				var uploader = new SinglePhotoUploader()
+				var uploader = new PhotoUploader()
 				uploader.setElement(targetElement)
 				uploader.setText("Drop Profile Photo")
 				uploader.setType("image/*")
@@ -77,7 +77,7 @@ Engine:     FreeMarker
 				async function uploadPhoto() {
 					console.log("Uploading ...")
 					var location = window.location.pathname
-					var result   = await uploader.upload(location)
+					var result   = await uploader.uploadBlob(location)
 					// console.log(result)
 					window.location.href = location
 				}

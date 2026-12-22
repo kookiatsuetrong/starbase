@@ -3,7 +3,7 @@
 	Sample Usage:
 
 	var targetElement = document.querySelector(".file-upload")
-	var uploader = new SinglePhotoUploader()
+	var uploader = new PhotoUploader()
 	uploader.setElement(targetElement)
 
 	uploader.setText("Drop File(s)")
@@ -15,14 +15,13 @@
 
 	async function uploadPhoto() {
 		var location = "/service-test-upload-photo"
-		var result = await uploader.uploadPhoto(location)
+		var result = await uploader.uploadBlob(location)
 		// console.log(result)
 		// window.location.href = "/test-upload.html"
 	}
+*/
 
- */
-
-class SinglePhotoUploader {
+class PhotoUploader {
 	
 	element = document.createElement("section")
 	text = "File Uploader"
@@ -63,7 +62,7 @@ class SinglePhotoUploader {
 	}
 	
 	setMultiple(b) {
-		if (b == true) this.single = false
+		if (b == true)  this.single = false
 		if (b == false) this.single = true
 	}
 	
@@ -241,12 +240,12 @@ class SinglePhotoUploader {
 		})
 	}
 
-	async upload(location) {
-
+	// This subprogram is deprecated, use uploadBlob() instead
+	// This subprogram can upload only one or more simple photos
+	async uploadPhoto(location) {
 		var data = [ ]
 
 		for (var f of this.files) {
-			
 			var detail = { }
 			detail.name = f.name
 			detail.size = f.size
@@ -283,7 +282,66 @@ class SinglePhotoUploader {
 		payload.body = JSON.stringify(all)
 		
 		var response = await fetch(location, payload)
-		var result = await response.json()
+		var result   = await response.json()
+		return result
+	}
+	
+	form = new FormData()
+	
+	append(x, y) {
+		this.form.append(x, y)
+	}
+	
+	// upload photo(s) as a blob
+	async uploadBlob(location) {
+		// var form = new FormData()
+
+		var count = 0
+		for (var f of this.files) {
+			var detail = { }
+			detail.name = f.name
+			detail.size = f.size
+			detail.type = f.type
+			
+			// the following content is a string
+			var content = await this.readFile(f)
+			// console.log("typeof content is " + typeof content)
+			
+			if (detail.type.startsWith("image")) {
+				if (this.square == true) {
+					content = await this.squarizePhoto(content)
+				}
+				if (this.resize == true) {
+					content = await this.resizePhoto(content, detail.type)
+				}
+			}
+			
+			var data = [ ]
+			data.push(content)
+			
+			var ending = ".png"
+			if (detail.type == "image/jpg")  ending = ".jpg"
+			if (detail.type == "image/jpeg") ending = ".jpg"
+			if (detail.type == "image/webp") ending = ".webp"
+			if (detail.type == "image/png")  ending = ".png"
+			
+			var fileName = "file-name-" + count + ending
+			count++
+			
+			var blob = new Blob(data)
+			this.form.append(fileName, blob)
+			
+			if (this.single == true) {
+				// use only first photo
+				break
+			}
+		}
+		
+		var payload = { }
+		payload.method = "POST"
+		payload.body   = this.form
+		var response   = await fetch(location, payload)
+		var result     = await response.json()
 		return result
 	}
 	

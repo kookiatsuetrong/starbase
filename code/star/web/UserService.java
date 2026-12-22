@@ -17,6 +17,7 @@ import java.nio.file.Paths;
 import java.util.Base64;
 import java.io.File;
 import java.io.FileWriter;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Set;
 
@@ -145,7 +146,7 @@ class UserService {
 	 * Checks the email and password 
 	 * 
 	 * POST /service-check-password
-	 * {email:"", password:""}
+	 *      {email:"", password:""}
 	 */
 	static TreeMap<String, Object>
 	checkPassword(Context context) {
@@ -184,17 +185,12 @@ class UserService {
 		result.put("language", user.language);
 		return result;
 	}
-	// invalid-email
-	// invalid-password
-	// incorrect-password
-	// invalid-user-status
-	// account-has-been-suspended
 	
 	/**
 	 * Creates a new account
 	 * 
 	 * POST /service-create-account
-	 * { password:"", firstName: "", lastName: "", activationCode: "" }
+	 *      { password:"", firstName: "", lastName: "", activationCode: "" }
 	 */
 	static TreeMap<String, Object> 
 	createAccount(Context context) {
@@ -296,11 +292,10 @@ class UserService {
 	 */
 	static TreeMap<String, Object>
 	getUserDetail(Context context) {
-		TreeMap<String, Object> result = new TreeMap<>();
 		User user = (User)context.getSession("user");
-		
 		if (user == null) return Tool.createError("invalid-user");
 		
+		TreeMap<String, Object> result = new TreeMap<>();
 		result.put("email",         user.email);
 		result.put("firstName",     user.firstName);
 		result.put("lastName",      user.lastName);
@@ -624,7 +619,12 @@ class UserService {
 		return detail;
 	}
 	
-	// savePhoto() using JSON 
+	/**
+	 * Saves user photo to a png file
+	 * 
+	 * POST /user-photo"
+	 *      The input is a BLOB format
+	 */
 	static Object
 	savePhoto(Context context) {
 		User user = (User)context.getSession("user");
@@ -633,77 +633,50 @@ class UserService {
 		if (user == null) return new Redirect("/" + language + "/photo");
 		
 		String path = context.request.getServletContext().getRealPath("");
-
-		Map<String, Object> raw = context.read();
-		ArrayList data  = (ArrayList)raw.get("data");
-		int total = data.size();
 		
-		for (int i = 0; i < total; i++) {
-			Object o = data.get(i);
-			if (o instanceof Map map) {
-				
-				Set key = map.keySet();
-				
-				String name        = "";
-				String size        = "";
-				String contentSize = "";
-				String type        = "";
-				String content     = ",";
-				
-				for (Object k : key) {
-					if (k instanceof String s && 
-						map.get(s) instanceof String value) {
-						switch (s) {
-							case "name"        -> name        = value;
-							case "size"        -> size        = value;
-							case "contentSize" -> contentSize = value;
-							case "type"        -> type        = value;
-							case "content"     -> content     = value;
-						}
-					}
-				}
-				
-				System.out.println("Name "        + name);
-				System.out.println("Size "        + size);
-				System.out.println("BASE64 Size " + contentSize);
-				System.out.println("Type "        + type);
-				System.out.println("Content "     + content.substring(0, 30));
+		try {
+			for (Part part : context.request.getParts()) {
+				System.out.println(part.getName());
 
-				// The content is starting with:
+				// TODO: Check the content type from BASE64 prefix
+				
 				// PNG  --> "data:image/png;base64,iVBORw0K"
 				// JPG  --> "data:image/jpeg;base64,/9j/4AA"
 				// WEBP --> "data:image/webp;base64,UklGRm7"
-					
-				String[] items = content.split(",");
-				if (items.length == 2) {
-					byte[] array = java.util.Base64.getDecoder()
-											.decode(items[1]);
-					
-					String extension = ".txt";
-					/*
+				// AVIF -->
+				/*
 					if ("image/jpg" .equals(type)) extension = ".jpg";
 					if ("image/jpeg".equals(type)) extension = ".jpg";
 					if ("image/webp".equals(type)) extension = ".webp";
 					if ("image/png" .equals(type)) extension = ".png";
-					
-					String fileName = path + "uploaded/user-temporary-" +
-												i + extension;
-					*/
-					
-					// this version force to .png
-					extension = ".png";
-					
-					String fileName = path + "uploaded/user-" + 
-									user.identifier + ".png";
+					if ("image/avif".equals(type)) extension = ".avif";
+				*/
 				
-					System.out.println("Saving " + fileName);
-					try {
-						Files.write(Paths.get(fileName), array);
-					} catch (Exception e) { 
-						System.out.println(e);
-					}
-				}
+				// this version force to .png
+				String extension = ".png";
+
+				String fileName = path + "uploaded/user-" + 
+								user.identifier + extension;
+
+				System.out.println("Saving " + fileName);
+				InputStream input = part.getInputStream();
+			
+				byte[] buffer = input.readAllBytes();
+				String s = new String(buffer);
+				String[] items = s.split(",");
+
+				System.out.println("Prefix " + items[0]);
+
+				byte[] data = java.util.Base64.getDecoder().decode(items[1]);
+
+				Files.write(Paths.get(fileName), data);
+				
+				// This version use the first photo only
+				break;
 			}
+			
+		} catch (Exception e) {
+			return Tool.createError("unable-to-upload-photo");
 		}
 		
 		return Tool.createSuccess("upload-photo-successfully");
@@ -719,8 +692,8 @@ class UserService {
 		}
 		
 		Settings.refresh();
-		WebService.refresh();
 		Translation.refresh();
+		WebService.refresh();
 		
 		return Tool.createSuccess("cache-refreshing-success");
 	}
